@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Helping Hand is a wearable glove and Android app for practicing American Sign Language.">
+  <title>Helping Hand Showcase</title>
+  <link rel="icon" href="../post_mortem_presentation/assets/diagrams/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: 'DM Sans';
+      src: url('../post_mortem_presentation/assets/fonts/DM-Sans.ttf') format('truetype');
+      font-weight: 100 1000;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Fraunces';
+      src: url('../post_mortem_presentation/assets/fonts/Fraunces-Italic.ttf') format('truetype');
+      font-style: italic;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root {
+      --ivory: #fffcf5;
+      --ink: #183b36;
+      --teal: #007a70;
+      --deep-teal: #00645c;
+      --mint: #c8f0dd;
+      --gold: #ffd166;
+      --muted: #526560;
+      --rule: #d9e2dc;
+      --gutter: clamp(1.5rem, 5.5vw, 7.5rem);
+      color: var(--ink);
+      background: var(--ivory);
+      font-family: 'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, p, figure, ul { margin: 0; }
+
+    .slide {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      max-width: 118rem;
+      margin-inline: auto;
+      padding: clamp(1.75rem, 5svh, 4.75rem) var(--gutter) clamp(.9rem, 2.5svh, 2rem);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+      align-items: center;
+      gap: clamp(1rem, 2vw, 3rem);
+      padding-bottom: clamp(1.5rem, 4svh, 3.5rem);
+    }
+
+    .wordmark {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-weight: 650;
+      font-size: clamp(4rem, min(8.6vw, 16svh), 10rem);
+      line-height: .88;
+      letter-spacing: -.065em;
+    }
+
+    .wordmark span {
+      display: block;
+      color: var(--teal);
+    }
+
+    .description {
+      margin-top: clamp(1.25rem, 4svh, 2.6rem);
+      max-width: 19em;
+      font-size: clamp(1.2rem, 2.15vw, 2.55rem);
+      line-height: 1.25;
+      font-weight: 520;
+      text-wrap: balance;
+    }
+
+    .invitation {
+      display: flex;
+      align-items: center;
+      gap: .7em;
+      margin-top: clamp(1.25rem, 5svh, 3.25rem);
+      color: var(--deep-teal);
+      font-size: clamp(1rem, 1.45vw, 1.6rem);
+      font-weight: 730;
+    }
+
+    .invitation::before {
+      content: '';
+      width: .6em;
+      aspect-ratio: 1;
+      flex: none;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .artwork {
+      position: relative;
+      isolation: isolate;
+      justify-self: end;
+      width: min(100%, calc((100svh - 9rem) * 1.14));
+      aspect-ratio: 1.14;
+    }
+
+    .mint-backdrop {
+      position: absolute;
+      inset: 0 0 0 18%;
+      overflow: hidden;
+      border-radius: 46% 12% 45% 14% / 42% 13% 45% 15%;
+      background: var(--mint);
+    }
+
+    .mint-backdrop::before,
+    .mint-backdrop::after {
+      content: '';
+      position: absolute;
+      width: 91%;
+      height: 100%;
+      right: -37%;
+      bottom: -38%;
+      border: 1px solid rgb(0 100 92 / 24%);
+      border-radius: 50%;
+    }
+
+    .mint-backdrop::after { transform: scale(1.14); }
+
+    .glove {
+      position: absolute;
+      inset: 6% auto 7% 3%;
+      width: 62%;
+      height: 87%;
+      object-fit: cover;
+      object-position: center;
+      border: 1px solid rgb(24 59 54 / 12%);
+      border-radius: clamp(.7rem, 1.6vw, 1.5rem);
+      box-shadow: 0 15px 42px -26px rgb(24 59 54 / 60%);
+    }
+
+    .phone {
+      position: absolute;
+      top: 14%;
+      right: 7%;
+      display: block;
+      width: 31%;
+      height: auto;
+      border: clamp(3px, .55vw, 9px) solid var(--ink);
+      border-radius: clamp(.7rem, 2vw, 2.1rem);
+      background: var(--ivory);
+      box-shadow: 0 18px 38px -14px rgb(24 59 54 / 75%);
+      transform: rotate(7deg);
+    }
+
+    .credits {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 1.5rem;
+      border-top: 1px solid var(--rule);
+      padding-top: .65rem;
+      color: var(--muted);
+      font-size: clamp(.85rem, 1.05vw, 1.15rem);
+    }
+
+    .credits ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem clamp(.9rem, 2.2vw, 2.5rem);
+      padding: 0;
+      list-style: none;
+    }
+
+    .fullscreen {
+      min-height: 44px;
+      padding: .45em .75em;
+      border: 1px solid transparent;
+      border-radius: .45rem;
+      background: transparent;
+      color: var(--deep-teal);
+      font: inherit;
+      font-weight: 660;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .fullscreen:hover { background: #e9f5eb; }
+    .fullscreen:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+    .fullscreen-status { color: var(--deep-teal); }
+
+    @media (max-width: 46rem) and (orientation: portrait), (max-width: 35rem) {
+      .slide { padding-top: 2.5rem; }
+      .hero { grid-template-columns: 1fr; align-content: center; gap: 1.5rem; }
+      .wordmark { font-size: clamp(4rem, 14vw, 6rem); }
+      .description { margin-top: 1rem; }
+      .invitation { margin-top: 1rem; }
+      .artwork { justify-self: center; width: min(100%, 29rem); }
+      .credits { flex-wrap: wrap; padding-top: .85rem; }
+      .credits ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fullscreen { margin-left: -.75em; }
+    }
+  </style>
+</head>
+<body>
+  <main class="slide" aria-labelledby="showcase-title">
+    <div class="hero">
+      <div class="intro">
+        <h1 class="wordmark" id="showcase-title">Helping <span>Hand</span></h1>
+        <p class="description">A wearable glove and app for practicing American Sign Language</p>
+        <p class="invitation">Ask us for a quick demo</p>
+      </div>
+
+      <!-- Final prototype photo and Android screenshot from the November post-mortem. -->
+      <figure class="artwork" aria-label="The Helping Hand glove and app">
+        <div class="mint-backdrop" aria-hidden="true"></div>
+        <img class="glove" src="../post_mortem_presentation/assets/hardware/glove-final.jpg"
+             alt="The black knit glove prototype with exposed finger sensors, wiring, and wrist electronics.">
+        <img class="phone" src="../post_mortem_presentation/assets/screenshots/alphabet-nov19.png"
+             width="1116" height="2484" alt="The Android app’s Alphabet page with letter lessons and saved progress.">
+      </figure>
+    </div>
+
+    <footer class="credits">
+      <ul aria-label="Project team" role="list">
+        <li>Srinitha Srikanth</li>
+        <li>Brian Paz</li>
+        <li>Gael Garcia</li>
+        <li>Kali Schuchhardt</li>
+      </ul>
+      <button class="fullscreen" type="button" aria-keyshortcuts="F" title="Fullscreen (F)" hidden>Fullscreen</button>
+      <p class="fullscreen-status" role="status" hidden>Use F11 for browser fullscreen.</p>
+    </footer>
+  </main>
+
+  <script>
+    const fullscreenButton = document.querySelector('.fullscreen');
+    const fullscreenStatus = document.querySelector('.fullscreen-status');
+
+    async function toggleFullscreen() {
+      try {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+        } else {
+          await document.documentElement.requestFullscreen();
+        }
+        fullscreenStatus.hidden = true;
+      } catch {
+        fullscreenStatus.hidden = false;
+      }
+    }
+
+    if (document.fullscreenEnabled) {
+      fullscreenButton.hidden = false;
+      fullscreenButton.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', () => {
+        const label = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
+        fullscreenButton.textContent = label;
+        fullscreenButton.title = `${label} (F)`;
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key.toLowerCase() === 'f' && !event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey) {
+          toggleFullscreen();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
